@@ -4,11 +4,13 @@
 
 ## キーマップ同期
 
-このリポジトリの `config/mona2.keymap` が、同じレイアウトのキーボード 3 台のマスター。
+このリポジトリの `config/mona2.keymap` が roBa のキーマップのマスター。
 ここを更新すると GitHub Actions が以下へ自動で配る。
 
-- [dgarai/zmk-for-moNa2-paw3222](https://github.com/dgarai/zmk-for-moNa2-paw3222)
 - [dgarai/zmk-config-roBa](https://github.com/dgarai/zmk-config-roBa)
+
+PAW3222 版（[dgarai/zmk-config-moNa2-paw3222](https://github.com/dgarai/zmk-config-moNa2-paw3222)）は
+2026-12-05 に同期をやめ、向こうのリポジトリでキーマップを管理している。
 
 **キーマップの編集はこのリポジトリだけで行う。** 同期先の keymap は自動生成なので、
 そちらを編集しても次の同期で上書きされる。

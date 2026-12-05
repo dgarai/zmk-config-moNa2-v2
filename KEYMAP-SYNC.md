@@ -1,7 +1,11 @@
 # キーマップ同期（マスター側）
 
 このリポジトリの `config/mona2.keymap` を唯一の真実として、同じレイアウトの
-他のキーボード 2 台へキーマップを配る仕組み。導入日 2026-10-28。
+他のキーボードへキーマップを配る仕組み。導入日 2026-10-28。
+
+> **2026-12-05 から paw3222 は同期の対象外。** PAW3222 版は親指キーの割り当てを変えて使うため、
+> キーマップを向こうのリポジトリで管理するようにした。いまの同期先は roBa だけ。
+> 再開するときは `.github/workflows/sync-keymap.yml` のコメントアウトした paw3222 の項目を戻す。
 
 ```
 keymap-editor で このリポジトリ を SAVE
@@ -9,7 +13,7 @@ keymap-editor で このリポジトリ を SAVE
       ├─ build.yml        このリポジトリのファームウェア
       ├─ draw.yml         このリポジトリのキーマップ図
       └─ sync-keymap.yml  ← 同期
-           ├─ dgarai/zmk-for-moNa2-paw3222 へ push → 向こうの build / draw が走る
+           ├─ （paw3222 は 2026-12-05 に停止）
            └─ dgarai/zmk-config-roBa       へ push → 向こうの build / draw が走る
 ```
 
