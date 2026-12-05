@@ -12,10 +12,11 @@
  *        NUM     : &kp LC(LA(KP_NUMBER_0))
  *      いずれも moNa2 には置き場所が無いため未割当。必要なら任意のキーへ。
  *
- * 【レイヤー番号】roBa と同一
- *   0 default / 1 ARROW / 2 KIGOU / 3 Bluetooth / 4 MOUSE / 5 SCROLL / 6 NUM / 7 FUNCTION
- *   → オートマウスレイヤー = 4、スクロールレイヤー = 5 として
- *     boards/shields/mona2/mona2_r.overlay 側も合わせて修正済み。
+ * 【レイヤー番号】2026-12-05 に DYA Studio の書き出し（keymap.json）から作り直した
+ *   0 BASE / 1 ARROW / 2 KIGOU / 3 BT / 4 GEST / 5 SCROLL / 6 MOUSE
+ *   → オートマウスレイヤー = 6、スクロールレイヤー = 5。
+ *     boards/shields/mona2/mona2_r.overlay の temp-layer / active-layers もこれに合わせる。
+ *   NUM / FUNCTION レイヤーは実機で削除済みのため無い。
  */
 
 #include <input/processors.dtsi>
@@ -148,10 +149,10 @@
 
         default_layer {
             bindings = <
-&lt 3 Q             &kp W         &kp E             &kp R            &kp T                                         &kp Y                        &lt 5 U  &lt 5 I    &lt 5 O     &kp P
-&kp A               &kp S         &kp D             &kp F            &kp G                          &kp BACKSPACE  &kp H                        &kp J    &kp K      &kp L       &lt 9 MINUS
-&mt LEFT_SHIFT Z    &kp X         &kp C             &kp V            &kp B             &lt 9 TAB    &kp DELETE     &kp N                        &kp M    &kp COMMA  &kp PERIOD  &kp SLASH
-&mt LEFT_SHIFT ESC  &kp LEFT_ALT  &kp LEFT_COMMAND  &lt 1 BACKSPACE  &lt 2 LANGUAGE_2  &kp SPACE    &kp ENTER      &mt LEFT_CONTROL LANGUAGE_1                                  &mt RIGHT_SHIFT BACKSPACE
+&lt 3 Q                  &kp W         &kp E             &kp R             &kp T                                     &kp Y             &kp U  &lt 5 I    &kp O       &kp P
+&kp A                    &kp S         &kp D             &kp F             &kp G                          &trans     &kp H             &kp J  &kp K      &kp L       &lt 8 MINUS
+&mt LEFT_SHIFT Z         &kp X         &kp C             &kp V             &kp B             &trans       &trans     &kp N             &kp M  &kp COMMA  &kp PERIOD  &mt RIGHT_SHIFT SLASH
+&mt LEFT_CONTROL ESCAPE  &kp LEFT_ALT  &kp LEFT_COMMAND  &kp LEFT_CONTROL  &lt 1 LANGUAGE_2  &kp SPACE    &kp ENTER  &lt 2 LANGUAGE_1                                &mt LEFT_CONTROL BACKSPACE
             >;
 
             sensor-bindings = <&encoder_scroll>;   // マウスホイール上下スクロール
@@ -160,10 +161,10 @@
 
         ARROW {
             bindings = <
-&kp ESCAPE  &kp PAGE_UP           &kp UP_ARROW          &kp PAGE_DOWN         &kp TAB                       &trans           &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &trans
-&kp HOME    &kp LEFT_ARROW        &kp DOWN_ARROW        &kp RIGHT_ARROW       &kp END               &trans  &trans           &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_MINUS
-&trans      &kp LS(LG(NUMBER_3))  &kp LS(LG(NUMBER_4))  &kp LS(LG(NUMBER_5))  &trans   &kp LC(K)    &trans  &kp KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_SLASH
-&trans      &trans                &trans                &trans                &trans   &trans       &trans  &trans                                                              &trans
+&kp ESCAPE  &kp PAGE_UP     &kp UP_ARROW    &kp PAGE_DOWN    &kp TAB                       &trans           &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp BACKSPACE
+&kp HOME    &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END               &trans  &kp BACKSPACE    &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_MINUS
+&trans      &trans          &trans          &trans           &trans   &kp LC(K)    &trans  &kp KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_SLASH
+&trans      &trans          &trans          &trans           &trans   &trans       &trans  &trans                                                              &trans
             >;
 
             sensor-bindings = <&inc_dec_kp LG(MINUS) LG(PLUS)>;
@@ -172,10 +173,10 @@
 
         KIGOU {
             bindings = <
-&kp SINGLE_QUOTE  &kp DOUBLE_QUOTES  &kp EQUAL   &kp SLASH  &kp TILDE                          &kp BACKSLASH  &kp UNDER  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp PERCENT
-&kp AT            &kp STAR           &kp DOLLAR  &kp PIPE   &kp GRAVE                  &trans  &kp HASH       &kp STAR   &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp SEMICOLON
-&kp PLUS          &kp PLUS           &kp COLON   &kp CARET  &kp EXCLAMATION  &trans    &trans  &kp AMPERSAND  &kp MINUS  &kp LESS_THAN         &kp GREATER_THAN       &kp QUESTION
-&trans            &trans             &trans      &trans     &trans           &trans    &trans  &trans                                                                 &trans
+&kp SINGLE_QUOTE  &kp DOUBLE_QUOTES  &kp EQUAL   &kp SLASH  &kp TILDE                          &kp BACKSLASH  &kp UNDERSCORE  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp PERCENT
+&kp AT_SIGN       &kp STAR           &kp DOLLAR  &kp PIPE   &kp GRAVE                  &trans  &kp HASH       &kp STAR        &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp SEMICOLON
+&kp PLUS          &kp PLUS           &kp COLON   &kp CARET  &kp EXCLAMATION  &trans    &trans  &kp AMPERSAND  &kp MINUS       &kp LESS_THAN         &kp GREATER_THAN       &kp QUESTION
+&trans            &trans             &trans      &trans     &trans           &trans    &trans  &trans                                                                      &trans
             >;
 
             sensor-bindings = <&inc_dec_kp LG(PLUS) LG(MINUS)>;
@@ -184,24 +185,24 @@
 
         Bluetooth {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&trans  &trans  &trans  &trans  &trans            &trans       &trans        &trans        &trans        &trans        &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR
-&trans  &trans  &trans  &trans  &trans  &trans    &trans       &trans                                                  &bt BT_CLR_ALL
+&trans  &trans          &trans  &trans  &trans                                 &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+&trans  &studio_unlock  &trans  &trans  &trans                    &trans       &trans        &trans        &trans        &trans        &trans
+&trans  &trans          &trans  &trans  &studio_unlock  &trans    &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR
+&trans  &trans          &trans  &trans  &trans          &trans    &trans       &trans                                                  &bt BT_CLR_ALL
             >;
 
             display-name = "BT";
         };
 
-        MOUSE {
+        GESTURE {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                          &trans
+&trans  &trans                &trans                &trans                &trans                    &kp LS(LG(T))  &kp LG(LEFT_BRACKET)  &kp LC(UP_ARROW)    &kp LG(RIGHT_BRACKET)  &trans
+&trans  &trans                &trans                &trans                &trans            &trans  &kp LG(W)      &kp LG(LEFT_ARROW)    &kp LC(DOWN_ARROW)  &kp LG(RIGHT_ARROW)    &trans
+&trans  &kp LS(LG(NUMBER_3))  &kp LS(LG(NUMBER_4))  &kp LS(LG(NUMBER_5))  &trans  &trans    &trans  &trans         &trans                &trans              &trans                 &trans
+&trans  &trans                &trans                &trans                &trans  &trans    &trans  &trans                                                                          &trans
             >;
 
-            display-name = "MOUSE";
+            display-name = "GEST";
         };
 
         SCROLL {
@@ -215,37 +216,15 @@
             display-name = "SCROLL";
         };
 
-        NUM {
+        MOUSE {
             bindings = <
-&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                       &kp CARET         &kp AMPERSAND      &kp TILDE       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
-&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK                   &kp UNDERSCORE  &kp EXCLAMATION   &kp AT_SIGN        &kp HASH        &kp DOLLAR            &kp PERCENT
-&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL        &trans          &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE       &kp BACKSLASH
-&trans                      &trans           &trans           &kp DELETE       &trans        &kp LG(SPACE)    &trans          &trans                                                                     &kp PIPE
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                          &trans
             >;
 
-            display-name = "NUM";
-        };
-
-        FUNCTION {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans                     &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
-&trans  &trans  &trans  &trans  &trans            &kp F13  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
-&trans  &trans  &trans  &trans  &trans  &trans    &trans   &trans  &trans  &trans  &trans  &kp F11
-&trans  &trans  &trans  &trans  &trans  &trans    &trans   &trans                          &kp F12
-            >;
-
-            display-name = "FUNC";
-        };
-
-        GESTURE {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans                    &kp LG(W)  &kp LG(LEFT_BRACKET)  &kp LC(UP)    &kp LG(RIGHT_BRACKET)  &trans
-&trans  &trans  &trans  &trans  &trans            &trans  &trans     &kp LC(LEFT)          &kp LC(DOWN)  &kp LC(RIGHT)          &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans     &trans                &trans        &trans                 &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                                                                &trans
-            >;
-
-            display-name = "GEST";
+            display-name = "MOUSE";
         };
     };
 };

@@ -1,6 +1,6 @@
 name: Sync keymap to other boards
 
-# config/mona2.keymap が変わったら、roBa のリポジトリへキーマップを配る。
+# config/mona2.keymap が変わったら、他の 2 台のリポジトリへキーマップを配る。
 # keymap-editor の SAVE もここで言う push に含まれる。
 # 止め方・元に戻し方は KEYMAP-SYNC.md を参照。
 
@@ -27,13 +27,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # paw3222 は 2026-12-05 に同期をやめた（親指キーを独自に変えて使うため）。
-          # 再開するときは下を戻す:
-          # - name: paw3222
-          #   repo: dgarai/zmk-config-moNa2-paw3222
-          #   variant: paw3222
-          #   target: config/mona2.keymap
-          #   secret: DEPLOY_KEY_PAW3222
+          - name: paw3222
+            repo: dgarai/zmk-config-moNa2-paw3222
+            variant: paw3222
+            target: config/mona2.keymap
+            secret: DEPLOY_KEY_PAW3222
           - name: roBa
             repo: dgarai/zmk-config-roBa
             variant: roBa

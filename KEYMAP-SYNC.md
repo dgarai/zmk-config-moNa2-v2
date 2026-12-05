@@ -1,11 +1,7 @@
 # キーマップ同期（マスター側）
 
 このリポジトリの `config/mona2.keymap` を唯一の真実として、同じレイアウトの
-他のキーボードへキーマップを配る仕組み。導入日 2026-10-28。
-
-> **2026-12-05 から paw3222 は同期の対象外。** PAW3222 版は親指キーの割り当てを変えて使うため、
-> キーマップを向こうのリポジトリで管理するようにした。いまの同期先は roBa だけ。
-> 再開するときは `.github/workflows/sync-keymap.yml` のコメントアウトした paw3222 の項目を戻す。
+他のキーボード 2 台へキーマップを配る仕組み。導入日 2026-10-28。
 
 ```
 keymap-editor で このリポジトリ を SAVE
@@ -13,7 +9,7 @@ keymap-editor で このリポジトリ を SAVE
       ├─ build.yml        このリポジトリのファームウェア
       ├─ draw.yml         このリポジトリのキーマップ図
       └─ sync-keymap.yml  ← 同期
-           ├─ （paw3222 は 2026-12-05 に停止）
+           ├─ dgarai/zmk-config-moNa2-paw3222 へ push → 向こうの build / draw が走る
            └─ dgarai/zmk-config-roBa       へ push → 向こうの build / draw が走る
 ```
 
@@ -40,10 +36,10 @@ NUM レイヤーが `&kp LC(LA(KP_NUMBER_0))`、残りのレイヤーは `&trans
 ## 手元で動かす
 
 ```sh
-git clone https://github.com/dgarai/zmk-for-moNa2-paw3222.git
+git clone https://github.com/dgarai/zmk-config-moNa2-paw3222.git
 git clone https://github.com/dgarai/zmk-config-roBa.git
 
-python3 tools/sync-keymap.py --variant paw3222 --out ../zmk-for-moNa2-paw3222/config/mona2.keymap
+python3 tools/sync-keymap.py --variant paw3222 --out ../zmk-config-moNa2-paw3222/config/mona2.keymap
 python3 tools/sync-keymap.py --variant roBa    --out ../zmk-config-roBa/config/roBa.keymap
 ```
 
@@ -103,5 +99,5 @@ git commit -m "Remove keymap sync" && git push
 | リポジトリ | コミット |
 |---|---|
 | zmk-config-moNa2-v2（このリポジトリ） | `ee50f28c00bac0bb6f13c6c0b621b988c0928281` |
-| zmk-for-moNa2-paw3222 | `ae996d2b1faa9f86773b3a69049c6c67aa6acdc2` |
+| zmk-config-moNa2-paw3222 | `ae996d2b1faa9f86773b3a69049c6c67aa6acdc2` |
 | zmk-config-roBa | `3f5865996afc1c2b912daad2ad277f5471bf6fc3` |

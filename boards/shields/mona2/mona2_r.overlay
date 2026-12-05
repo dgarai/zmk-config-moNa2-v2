@@ -68,7 +68,7 @@
 // 旧構成（badjeff ドライバ + 標準 input processor + kot149 scroll-snap）と同じ向き・量になるよう
 // DYA Studio から変更できる runtime input processor に置き換えた。
 //   ドライバ出力 = (-x, +y)  ← CONFIG_PMW3610_INVERT_X=y
-//   マウス      = そのまま、動かすと MOUSE レイヤー(4)へ自動切り替え
+//   マウス      = そのまま、動かすと MOUSE レイヤー(6)へ自動切り替え
 //   スクロール  = SCROLL レイヤー(5)のときだけ。X→横 / Y→縦、縦は反転、1/36 倍、縦方向にスナップ
 // scroll を先に置くことで、SCROLL レイヤー中は mouse 側（オートマウス）を通らない。
 &trackball_central_listener {
@@ -79,7 +79,7 @@
 
 &mouse_runtime_input_processor {
     temp-layer-enabled;
-    temp-layer = <4>;                           // 4 = MOUSE（オートマウスレイヤー）
+    temp-layer = <6>;                           // 6 = MOUSE（オートマウスレイヤー。2026-12-05 のレイヤー並び替えで 4→6）
     temp-layer-deactivation-delay-ms = <500>;   // 旧 zip_temp_layer 4 500 と同じ
 };
 
